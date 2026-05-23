@@ -1,0 +1,150 @@
+Create a modern, premium, fully responsive logistics and bus booking website called “Shri Basaveshwara Travels” using React + Tailwind CSS + Framer Motion. The website should look futuristic, attractive, smooth, and professional with 3D glassmorphism effects, animated sections, modern gradients, hover animations, and premium UI similar to top travel booking platforms.
+
+The website is for:
+
+Bus ticket booking
+Tour & travel services
+Logistics parcel tracking
+Live bus status checking
+Seat booking
+Customer support
+WhatsApp booking integration
+
+Design theme:
+
+Luxury travel + modern logistics
+Use dark theme mixed with royal blue, orange, gold, and white
+Add 3D floating cards, glowing buttons, animated backgrounds, moving gradients, glassmorphism navbar, and smooth scroll animations
+Add premium travel-related hero section with animated bus/travel visuals
+Add particle background and parallax effects
+Add loading animations and hover transitions
+Fully mobile responsive
+
+Website Sections:
+
+HERO SECTION
+Large attractive hero banner
+3D animated luxury bus
+Heading:
+“Travel Smart with Shri Basaveshwara Travels”
+Subheading:
+“Book buses, track logistics, and travel comfortably across Karnataka and India.”
+Buttons:
+Book Tickets
+Track Parcel
+Contact on WhatsApp
+Add animated statistics:
+10K+ Happy Customers
+250+ Routes
+24/7 Support
+NAVBAR
+Logo with luxury travel icon
+Menu:
+Home
+Book Tickets
+Live Tracking
+Logistics
+Tours
+About
+Contact
+Sticky glassmorphism navbar with blur effect
+Mobile hamburger menu with smooth animation
+BUS BOOKING SYSTEM
+Source and destination selection
+Journey date picker
+Search buses button
+Bus cards with:
+Bus image
+AC/Non AC
+Sleeper/Seater
+Ratings
+Price
+Available seats
+Seat selection UI with animated seat layout
+Booking confirmation popup
+LIVE BUS TRACKING SECTION
+Enter bus number
+Show live status animation
+Animated map section
+Display:
+Current location
+ETA
+Driver contact
+Speed status
+LOGISTICS / PARCEL TRACKING
+Parcel tracking ID input
+Animated tracking timeline
+Status:
+Picked
+In Transit
+Out for Delivery
+Delivered
+Add 3D logistics truck animations
+TOURS & PACKAGES
+Karnataka tour packages
+Goa trips
+Temple tours
+Hill station packages
+Premium cards with hover zoom effects
+Add package pricing and itinerary popup
+WHY CHOOSE US SECTION
+Animated feature cards:
+Safe Travel
+GPS Tracking
+Affordable Prices
+Luxury Buses
+Fast Parcel Delivery
+24/7 Customer Support
+CUSTOMER REVIEWS
+Auto-scrolling testimonial slider
+Profile images
+Star ratings
+Glassmorphism review cards
+GALLERY SECTION
+3D hover gallery
+Bus photos
+Travel destination images
+Logistics delivery images
+CONTACT SECTION
+Inquiry form
+WhatsApp direct connect button
+Google Maps embed
+Office details
+
+Contact details:
+
+Business Name: Shri Basaveshwara Travels
+WhatsApp booking integration
+Phone number placeholder
+Email placeholder
+FOOTER
+Quick links
+Social media icons
+Copyright
+Terms & Privacy links
+
+Technical Requirements:
+
+Use React
+Tailwind CSS
+Framer Motion
+Three.js or React Three Fiber for 3D effects
+GSAP animations
+Smooth scrolling
+Responsive for all devices
+Modern UI/UX
+Fast loading optimized design
+
+Extra Features:
+
+Dark/Light mode toggle
+AI chatbot support UI
+Ticket download UI
+User login/signup page
+Booking history dashboard
+Animated counters
+Notification toasts
+Floating support button
+Real-time availability simulation
+
+Make the website look like a premium startup-level transport platform with cinematic visuals and immersive animations. Ensure all sections have proper spacing, alignment, padding, and professional layout structure. Use modern fonts, clean icons, and smooth transitions throughout the website.

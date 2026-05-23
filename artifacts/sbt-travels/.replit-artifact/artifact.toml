@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Shri Basaveshwara Travels"
+version = "1.0.0"
+id = "artifacts/sbt-travels"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22953
+
+[services.development]
+run = "pnpm --filter @workspace/sbt-travels run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sbt-travels", "run", "build" ]
+publicDir = "artifacts/sbt-travels/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22953"
+BASE_PATH = "/"

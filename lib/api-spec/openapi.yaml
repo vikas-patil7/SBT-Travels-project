@@ -3,13 +3,24 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Shri Basaveshwara Travels API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: buses
+    description: Bus search and booking
+  - name: tracking
+    description: Parcel and bus tracking
+  - name: tours
+    description: Tour packages
+  - name: inquiries
+    description: Contact and booking inquiries
+  - name: stats
+    description: Platform statistics
+
 paths:
   /healthz:
     get:
@@ -24,6 +35,160 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /buses/search:
+    get:
+      operationId: searchBuses
+      tags: [buses]
+      summary: Search available buses
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of available buses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Bus"
+
+  /buses/{busNumber}/tracking:
+    get:
+      operationId: getBusTracking
+      tags: [buses]
+      summary: Get live bus tracking info
+      parameters:
+        - name: busNumber
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Bus live tracking data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BusTracking"
+        "404":
+          description: Bus not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /bookings:
+    post:
+      operationId: createBooking
+      tags: [buses]
+      summary: Create a new bus booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingInput"
+      responses:
+        "201":
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "400":
+          description: Invalid booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /parcels/{trackingId}:
+    get:
+      operationId: getParcelTracking
+      tags: [tracking]
+      summary: Track a parcel by tracking ID
+      parameters:
+        - name: trackingId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Parcel tracking info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParcelTracking"
+        "404":
+          description: Parcel not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /tours:
+    get:
+      operationId: getTourPackages
+      tags: [tours]
+      summary: Get all tour packages
+      responses:
+        "200":
+          description: List of tour packages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TourPackage"
+
+  /inquiries:
+    post:
+      operationId: createInquiry
+      tags: [inquiries]
+      summary: Submit a contact inquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InquiryInput"
+      responses:
+        "201":
+          description: Inquiry submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Inquiry"
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [stats]
+      summary: Get platform statistics
+      responses:
+        "200":
+          description: Platform stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +199,238 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    Bus:
+      type: object
+      required: [id, name, from, to, departureTime, arrivalTime, busType, seatType, price, availableSeats, rating, amenities]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        from:
+          type: string
+        to:
+          type: string
+        departureTime:
+          type: string
+        arrivalTime:
+          type: string
+        busType:
+          type: string
+          enum: [AC, NonAC]
+        seatType:
+          type: string
+          enum: [Sleeper, Seater, SemiSleeper]
+        price:
+          type: number
+        availableSeats:
+          type: integer
+        totalSeats:
+          type: integer
+        rating:
+          type: number
+        amenities:
+          type: array
+          items:
+            type: string
+
+    BusTracking:
+      type: object
+      required: [busNumber, busName, currentLocation, eta, driverName, driverContact, speed, status, lastUpdated]
+      properties:
+        busNumber:
+          type: string
+        busName:
+          type: string
+        currentLocation:
+          type: string
+        eta:
+          type: string
+        driverName:
+          type: string
+        driverContact:
+          type: string
+        speed:
+          type: number
+        status:
+          type: string
+          enum: [OnTime, Delayed, Arrived, Departed]
+        lastUpdated:
+          type: string
+
+    BookingInput:
+      type: object
+      required: [busId, passengerName, passengerPhone, seats, journeyDate]
+      properties:
+        busId:
+          type: integer
+        passengerName:
+          type: string
+        passengerPhone:
+          type: string
+        passengerEmail:
+          type: ["string", "null"]
+        seats:
+          type: array
+          items:
+            type: integer
+        journeyDate:
+          type: string
+
+    Booking:
+      type: object
+      required: [id, bookingId, busId, passengerName, passengerPhone, seats, journeyDate, totalAmount, status, createdAt]
+      properties:
+        id:
+          type: integer
+        bookingId:
+          type: string
+        busId:
+          type: integer
+        passengerName:
+          type: string
+        passengerPhone:
+          type: string
+        passengerEmail:
+          type: ["string", "null"]
+        seats:
+          type: array
+          items:
+            type: integer
+        journeyDate:
+          type: string
+        totalAmount:
+          type: number
+        status:
+          type: string
+          enum: [Confirmed, Cancelled, Pending]
+        createdAt:
+          type: string
+
+    ParcelTracking:
+      type: object
+      required: [trackingId, senderName, receiverName, from, to, status, timeline, estimatedDelivery]
+      properties:
+        trackingId:
+          type: string
+        senderName:
+          type: string
+        receiverName:
+          type: string
+        from:
+          type: string
+        to:
+          type: string
+        weight:
+          type: ["number", "null"]
+        status:
+          type: string
+          enum: [Picked, InTransit, OutForDelivery, Delivered]
+        timeline:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrackingEvent"
+        estimatedDelivery:
+          type: string
+
+    TrackingEvent:
+      type: object
+      required: [status, location, timestamp, completed]
+      properties:
+        status:
+          type: string
+        location:
+          type: string
+        timestamp:
+          type: string
+        completed:
+          type: boolean
+
+    TourPackage:
+      type: object
+      required: [id, name, destination, duration, price, rating, category, highlights, imageUrl]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        destination:
+          type: string
+        duration:
+          type: string
+        price:
+          type: number
+        originalPrice:
+          type: ["number", "null"]
+        rating:
+          type: number
+        reviewCount:
+          type: integer
+        category:
+          type: string
+          enum: [Karnataka, Goa, Temple, HillStation, Beach]
+        highlights:
+          type: array
+          items:
+            type: string
+        imageUrl:
+          type: string
+        available:
+          type: boolean
+
+    InquiryInput:
+      type: object
+      required: [name, phone, message]
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: ["string", "null"]
+        subject:
+          type: ["string", "null"]
+        message:
+          type: string
+
+    Inquiry:
+      type: object
+      required: [id, name, phone, message, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: ["string", "null"]
+        subject:
+          type: ["string", "null"]
+        message:
+          type: string
+        createdAt:
+          type: string
+
+    PlatformStats:
+      type: object
+      required: [happyCustomers, routes, supportHours, parcelsDelivered, yearsOfService]
+      properties:
+        happyCustomers:
+          type: integer
+        routes:
+          type: integer
+        supportHours:
+          type: string
+        parcelsDelivered:
+          type: integer
+        yearsOfService:
+          type: integer
