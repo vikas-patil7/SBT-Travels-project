@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "pyUJOqpEltO7pG4JF5-lu"
+uri = "file://README.md"
+type = "text"
+title = "README.md — Shri Basaveshwara Travels"
