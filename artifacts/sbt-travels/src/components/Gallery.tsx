@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Camera, X } from "lucide-react";
+import hampiImg from "@assets/images_1779508510602.jpeg";
+import nightBusImg from "@assets/night-bus-journey-under-starlit-sky-travels-offering-tranquil_1779508595484.webp";
 
 const GALLERY_ITEMS = [
   { src: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80", label: "Luxury Coach", category: "Buses" },
@@ -9,8 +11,8 @@ const GALLERY_ITEMS = [
   { src: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80", label: "Goa Beaches", category: "Destinations" },
   { src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80", label: "Parcel Logistics", category: "Logistics" },
   { src: "https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?w=600&q=80", label: "Mysore Palace", category: "Destinations" },
-  { src: "https://images.unsplash.com/photo-1617339860699-8b6b90e65c66?w=600&q=80", label: "Night Journey", category: "Buses" },
-  { src: "https://images.unsplash.com/photo-1551501257-59786ad7a6d9?w=600&q=80", label: "Hampi Heritage", category: "Destinations" },
+  { src: nightBusImg, label: "Night Journey", category: "Buses" },
+  { src: hampiImg, label: "Hampi Heritage", category: "Destinations" },
   { src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80", label: "Freight Delivery", category: "Logistics" },
 ];
 

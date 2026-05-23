@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useGetTourPackages, getGetTourPackagesQueryKey } from "@workspace/api-client-react";
+import hampiImg from "@assets/images_1779508510602.jpeg";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Star, Clock, MapPin, ChevronRight, Tag } from "lucide-react";
@@ -98,7 +99,7 @@ export function TourPackages() {
             >
               <div className="relative h-48 overflow-hidden">
                 <img
-                  src={tour.imageUrl}
+                  src={tour.name === "Hampi Heritage Tour" ? hampiImg : tour.imageUrl}
                   alt={tour.name}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   onError={e => {
@@ -146,7 +147,7 @@ export function TourPackages() {
             {selected && (
               <div className="space-y-4">
                 <img
-                  src={selected.imageUrl}
+                  src={selected.name === "Hampi Heritage Tour" ? hampiImg : selected.imageUrl}
                   alt={selected.name}
                   className="w-full h-48 object-cover rounded-xl"
                   onError={e => { (e.target as HTMLImageElement).src = `https://source.unsplash.com/400x300/?${selected.destination},travel`; }}
