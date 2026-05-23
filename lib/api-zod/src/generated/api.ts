@@ -146,3 +146,101 @@ export const GetStatsResponse = zod.object({
 })
 
 
+/**
+ * @summary Get bookings for the authenticated user
+ */
+export const GetMyBookingsHeader = zod.object({
+  "Authorization": zod.string().optional().describe('Opaque session token — `Bearer <sid>`.')
+})
+
+export const GetMyBookingsResponseItem = zod.object({
+  "id": zod.number(),
+  "bookingId": zod.string(),
+  "busId": zod.number(),
+  "passengerName": zod.string(),
+  "passengerPhone": zod.string(),
+  "passengerEmail": zod.string().nullish(),
+  "seats": zod.array(zod.number()),
+  "journeyDate": zod.string(),
+  "totalAmount": zod.number(),
+  "status": zod.enum(['Confirmed', 'Cancelled', 'Pending']),
+  "createdAt": zod.string(),
+  "busName": zod.string(),
+  "busFrom": zod.string(),
+  "busTo": zod.string(),
+  "departureTime": zod.string(),
+  "arrivalTime": zod.string(),
+  "busType": zod.string()
+})
+export const GetMyBookingsResponse = zod.array(GetMyBookingsResponseItem)
+
+
+/**
+ * @summary Get the currently authenticated user
+ */
+export const GetCurrentAuthUserHeader = zod.object({
+  "Authorization": zod.string().optional().describe('Opaque session token — `Bearer <sid>`.')
+})
+
+export const GetCurrentAuthUserResponse = zod.object({
+  "user": zod.union([zod.object({
+  "id": zod.string(),
+  "email": zod.string().email().nullable(),
+  "firstName": zod.string().nullable(),
+  "lastName": zod.string().nullable(),
+  "profileImageUrl": zod.string().nullable()
+}),zod.null()])
+})
+
+
+/**
+ * @summary Start the browser OIDC login flow
+ */
+export const BeginBrowserLoginQueryParams = zod.object({
+  "returnTo": zod.coerce.string().optional()
+})
+
+
+/**
+ * @summary Clear the session and begin OIDC logout
+ */
+export const LogoutBrowserSessionHeader = zod.object({
+  "Authorization": zod.string().optional().describe('Opaque session token — `Bearer <sid>`.')
+})
+
+
+/**
+ * @summary Exchange a mobile OIDC code for a session token
+ */
+
+
+
+
+
+
+
+export const ExchangeMobileAuthorizationCodeBody = zod.object({
+  "code": zod.string().min(1),
+  "code_verifier": zod.string().min(1),
+  "redirect_uri": zod.string().url().min(1),
+  "state": zod.string().min(1),
+  "nonce": zod.string().min(1).optional()
+})
+
+export const ExchangeMobileAuthorizationCodeResponse = zod.object({
+  "token": zod.string()
+})
+
+
+/**
+ * @summary Delete a mobile session token
+ */
+export const LogoutMobileSessionHeader = zod.object({
+  "Authorization": zod.string().optional().describe('Opaque session token — `Bearer <sid>`.')
+})
+
+export const LogoutMobileSessionResponse = zod.object({
+  "success": zod.boolean()
+})
+
+

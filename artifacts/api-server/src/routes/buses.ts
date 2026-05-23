@@ -95,9 +95,11 @@ router.post("/bookings", async (req, res) => {
     }
     const totalAmount = seats.length * bus.price;
     const bookingId = `SBT${Date.now().toString().slice(-8)}`;
+    const userId = req.isAuthenticated() ? req.user.id : null;
     const [booking] = await db.insert(bookingsTable).values({
       bookingId,
       busId,
+      userId,
       passengerName,
       passengerPhone,
       passengerEmail: passengerEmail ?? null,

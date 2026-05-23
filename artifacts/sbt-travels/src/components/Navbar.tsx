@@ -1,20 +1,21 @@
 import { Button } from "@/components/ui/button";
-import { Moon, Sun, Menu, Bus } from "lucide-react";
+import { Moon, Sun, Menu, Bus, Ticket, LogOut, User } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "@workspace/replit-auth-web";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const { user, isAuthenticated, login, logout } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
-    
-    // Theme setup
+
     const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
     if (savedTheme) {
       setTheme(savedTheme);
@@ -50,6 +51,9 @@ export function Navbar() {
     { name: "Reviews", id: "reviews" },
   ];
 
+  const displayName = user?.firstName || user?.email?.split("@")[0] || "Me";
+  const initials = (user?.firstName?.[0] ?? "") + (user?.lastName?.[0] ?? "");
+
   return (
     <motion.nav
       initial={{ y: -100 }}
@@ -60,7 +64,7 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <div 
+        <div
           className="flex items-center gap-2 cursor-pointer group"
           onClick={() => scrollTo("hero")}
         >
@@ -77,7 +81,7 @@ export function Navbar() {
           <ul className="flex items-center gap-6">
             {links.map((link) => (
               <li key={link.name}>
-                <button 
+                <button
                   onClick={() => scrollTo(link.id)}
                   className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
                 >
@@ -86,17 +90,66 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          
-          <div className="flex items-center gap-4 border-l border-border pl-6">
-            <button 
+
+          <div className="flex items-center gap-3 border-l border-border pl-6">
+            <button
               onClick={toggleTheme}
               className="text-foreground/80 hover:text-primary transition-colors"
             >
               {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
             </button>
-            <Button onClick={() => scrollTo("contact")} className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:shadow-[0_0_25px_rgba(212,175,55,0.5)] transition-all">
-              Contact Us
-            </Button>
+
+            {isAuthenticated ? (
+              <div className="flex items-center gap-2">
+                <a href="/dashboard">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="gap-2 border-primary/30 text-primary hover:bg-primary/10"
+                  >
+                    {user?.profileImageUrl ? (
+                      <img
+                        src={user.profileImageUrl}
+                        alt={displayName}
+                        className="w-5 h-5 rounded-full object-cover"
+                      />
+                    ) : (
+                      <span className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-bold">
+                        {initials || displayName[0].toUpperCase()}
+                      </span>
+                    )}
+                    My Bookings
+                  </Button>
+                </a>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={logout}
+                  className="gap-1.5 text-muted-foreground hover:text-red-400"
+                >
+                  <LogOut size={15} />
+                  Sign Out
+                </Button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={login}
+                  className="gap-2 text-foreground/80 hover:text-primary"
+                >
+                  <User size={16} />
+                  Sign In
+                </Button>
+                <Button
+                  onClick={() => scrollTo("contact")}
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:shadow-[0_0_25px_rgba(212,175,55,0.5)] transition-all"
+                >
+                  Contact Us
+                </Button>
+              </div>
+            )}
           </div>
         </div>
 
@@ -104,7 +157,15 @@ export function Navbar() {
           <button onClick={toggleTheme} className="text-foreground/80">
             {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
           </button>
-          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-foreground">
+          {isAuthenticated && (
+            <a href="/dashboard" className="text-primary">
+              <Ticket size={20} />
+            </a>
+          )}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="text-foreground"
+          >
             <Menu size={24} />
           </button>
         </div>
@@ -121,7 +182,7 @@ export function Navbar() {
           >
             <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
               {links.map((link) => (
-                <button 
+                <button
                   key={link.name}
                   onClick={() => scrollTo(link.id)}
                   className="text-left py-2 text-foreground font-medium border-b border-white/5"
@@ -129,9 +190,34 @@ export function Navbar() {
                   {link.name}
                 </button>
               ))}
-              <Button onClick={() => scrollTo("contact")} className="w-full mt-2">
-                Contact Us
-              </Button>
+              {isAuthenticated ? (
+                <div className="flex flex-col gap-2 mt-2">
+                  <a href="/dashboard" className="w-full">
+                    <Button variant="outline" className="w-full gap-2 border-primary/30 text-primary">
+                      <Ticket size={16} />
+                      My Bookings
+                    </Button>
+                  </a>
+                  <Button
+                    variant="ghost"
+                    className="w-full gap-2 text-muted-foreground hover:text-red-400"
+                    onClick={logout}
+                  >
+                    <LogOut size={16} />
+                    Sign Out
+                  </Button>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2 mt-2">
+                  <Button variant="outline" className="w-full gap-2" onClick={login}>
+                    <User size={16} />
+                    Sign In
+                  </Button>
+                  <Button onClick={() => scrollTo("contact")} className="w-full">
+                    Contact Us
+                  </Button>
+                </div>
+              )}
             </div>
           </motion.div>
         )}

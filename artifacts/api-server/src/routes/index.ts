@@ -5,9 +5,13 @@ import parcelsRouter from "./parcels";
 import toursRouter from "./tours";
 import inquiriesRouter from "./inquiries";
 import statsRouter from "./stats";
+import authRouter from "./auth";
+import myBookingsRouter from "./my-bookings";
 
 const router: IRouter = Router();
 
+router.use(authRouter);
+router.use(myBookingsRouter);
 router.use(healthRouter);
 router.use(busesRouter);
 router.use(parcelsRouter);

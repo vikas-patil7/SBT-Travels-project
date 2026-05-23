@@ -189,9 +189,86 @@ export interface PlatformStats {
   yearsOfService: number;
 }
 
+export type BookingWithBusStatus = typeof BookingWithBusStatus[keyof typeof BookingWithBusStatus];
+
+
+export const BookingWithBusStatus = {
+  Confirmed: 'Confirmed',
+  Cancelled: 'Cancelled',
+  Pending: 'Pending',
+} as const;
+
+export interface BookingWithBus {
+  id: number;
+  bookingId: string;
+  busId: number;
+  passengerName: string;
+  passengerPhone: string;
+  /** @nullable */
+  passengerEmail?: string | null;
+  seats: number[];
+  journeyDate: string;
+  totalAmount: number;
+  status: BookingWithBusStatus;
+  createdAt: string;
+  busName: string;
+  busFrom: string;
+  busTo: string;
+  departureTime: string;
+  arrivalTime: string;
+  busType: string;
+}
+
+export interface AuthUser {
+  id: string;
+  /** @nullable */
+  email: string | null;
+  /** @nullable */
+  firstName: string | null;
+  /** @nullable */
+  lastName: string | null;
+  /** @nullable */
+  profileImageUrl: string | null;
+}
+
+export interface AuthUserEnvelope {
+  user: AuthUser | null;
+}
+
+export interface MobileTokenExchangeRequest {
+  /** @minLength 1 */
+  code: string;
+  /** @minLength 1 */
+  code_verifier: string;
+  /** @minLength 1 */
+  redirect_uri: string;
+  /** @minLength 1 */
+  state: string;
+  /** @minLength 1 */
+  nonce?: string;
+}
+
+export interface MobileTokenExchangeSuccess {
+  token: string;
+}
+
+export const LogoutSuccessValue = {
+  success: true,
+} as const;
+export type LogoutSuccess = typeof LogoutSuccessValue;
+
+/**
+ * Opaque session token — `Bearer <sid>`.
+ */
+export type AuthorizationSessionHeaderParameter = string;
+
 export type SearchBusesParams = {
 from: string;
 to: string;
 date: string;
+};
+
+export type BeginBrowserLoginParams = {
+returnTo?: string;
 };
 

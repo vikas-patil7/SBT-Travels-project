@@ -8,6 +8,7 @@ export const bookingsTable = pgTable("bookings", {
   id: serial("id").primaryKey(),
   bookingId: text("booking_id").notNull().unique(),
   busId: integer("bus_id").notNull(),
+  userId: text("user_id"),
   passengerName: text("passenger_name").notNull(),
   passengerPhone: text("passenger_phone").notNull(),
   passengerEmail: text("passenger_email"),
